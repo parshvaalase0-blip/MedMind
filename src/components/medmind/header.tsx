@@ -9,7 +9,7 @@ export function Header() {
           <Link href="/" className="flex items-center space-x-2">
             <Pill className="h-8 w-8 text-primary" />
             <h1 className="text-2xl font-headline font-bold text-foreground">
-              PillPal
+              MedMind
             </h1>
           </Link>
         </div>

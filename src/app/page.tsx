@@ -1,9 +1,9 @@
 import { recommendSimilarMedicines, RecommendSimilarMedicinesOutput } from '@/ai/flows/recommend-similar-medicines';
 import { retrieveMedicineInformation, RetrieveMedicineInformationOutput } from '@/ai/flows/retrieve-medicine-information';
-import { Header } from '@/components/pillpal/header';
-import { SearchForm } from '@/components/pillpal/search-form';
-import { MedicineCard } from '@/components/pillpal/medicine-card';
-import { SimilarMedicineCard } from '@/components/pillpal/similar-medicine-card';
+import { Header } from '@/components/medmind/header';
+import { SearchForm } from '@/components/medmind/search-form';
+import { MedicineCard } from '@/components/medmind/medicine-card';
+import { SimilarMedicineCard } from '@/components/medmind/similar-medicine-card';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertCircle, Pill } from 'lucide-react';
 import Loading from './loading';
@@ -61,7 +61,7 @@ function Welcome() {
       <div className="mx-auto max-w-2xl">
         <Pill className="mx-auto h-16 w-16 text-primary animate-pulse" />
         <h1 className="mt-6 text-4xl font-bold tracking-tight text-foreground sm:text-6xl font-headline">
-          Welcome to PillPal
+          Welcome to MedMind
         </h1>
         <p className="mt-6 text-lg leading-8 text-muted-foreground">
           Your AI-powered guide to understanding medication. Search for a medicine to get started.
@@ -94,7 +94,7 @@ export default function Home({
         </Suspense>
       </main>
       <footer className="py-6 text-center text-sm text-muted-foreground">
-        <p>PillPal - AI-driven medicine information. For informational purposes only.</p>
+        <p>MedMind - AI-driven medicine information. For informational purposes only.</p>
       </footer>
     </div>
   );

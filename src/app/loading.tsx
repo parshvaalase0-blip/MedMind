@@ -1,6 +1,6 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import { Header } from "@/components/pillpal/header";
-import { SearchForm } from "@/components/pillpal/search-form";
+import { Header } from "@/components/medmind/header";
+import { SearchForm } from "@/components/medmind/search-form";
 
 export default function Loading() {
   return (
