@@ -1,3 +1,34 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "pills-1",
+      "description": "A collection of white and blue pills.",
+      "imageUrl": "https://images.unsplash.com/photo-1734607402840-902613545974?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwaWxscyUyMGNhcHN1bGVzfGVufDB8fHx8MTc2NDEzNzY5NXww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pills capsules"
+    },
+    {
+      "id": "pills-2",
+      "description": "A single white pill on a blue background.",
+      "imageUrl": "https://images.unsplash.com/photo-1668453569370-789848f41ebe?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxwaWxsJTIwbWVkaWNpbmV8ZW58MHx8fHwxNzY0MTM3Njk0fDA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "pill medicine"
+    },
+    {
+      "id": "capsule-1",
+      "description": "Red and yellow capsules.",
+      "imageUrl": "https://images.unsplash.com/photo-1704662451911-198af41df592?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw2fHxjYXBzdWxlcyUyMG1lZGljaW5lfGVufDB8fHx8MTc2NDEzNzY5NHww&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "capsules medicine"
+    },
+    {
+      "id": "syrup-1",
+      "description": "A bottle of cough syrup.",
+      "imageUrl": "https://images.unsplash.com/photo-1700104494922-6edd35d95e27?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw3fHxzeXJ1cCUyMGJvdHRsZXxlbnwwfHx8fDE3NjQwOTE3MDV8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "syrup bottle"
+    },
+    {
+      "id": "blister-pack",
+      "description": "A blister pack of tablets.",
+      "imageUrl": "https://images.unsplash.com/photo-1631980837318-a95df3216bb8?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw0fHxibGlzdGVyJTIwcGFja3xlbnwwfHx8fDE3NjQxMjM3NDd8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "blister pack"
+    }
+  ]
 }
