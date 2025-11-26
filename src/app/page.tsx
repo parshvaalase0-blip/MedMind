@@ -1,13 +1,14 @@
 import { recommendSimilarMedicines, RecommendSimilarMedicinesOutput } from '@/ai/flows/recommend-similar-medicines';
 import { retrieveMedicineInformation, RetrieveMedicineInformationOutput } from '@/ai/flows/retrieve-medicine-information';
-import { Header } from '@/components/medmind/header';
-import { SearchForm } from '@/components/medmind/search-form';
-import { MedicineCard } from '@/components/medmind/medicine-card';
-import { SimilarMedicineCard } from '@/components/medmind/similar-medicine-card';
+import { Header } from '@/components/medmine/header';
+import { SearchForm } from '@/components/medmine/search-form';
+import { MedicineCard } from '@/components/medmine/medicine-card';
+import { SimilarMedicineCard } from '@/components/medmine/similar-medicine-card';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { AlertCircle, Pill } from 'lucide-react';
+import { AlertCircle } from 'lucide-react';
 import Loading from './loading';
 import { Suspense } from 'react';
+import { Logo } from '@/components/medmine/logo';
 
 async function SearchResults({ query }: { query: string }) {
   let medicineInfo: RetrieveMedicineInformationOutput | null = null;
@@ -59,9 +60,11 @@ function Welcome() {
   return (
     <div className="text-center py-16 sm:py-24">
       <div className="mx-auto max-w-2xl">
-        <Pill className="mx-auto h-16 w-16 text-primary animate-pulse" />
+        <div className="flex justify-center mb-6">
+            <Logo className="h-16" />
+        </div>
         <h1 className="mt-6 text-4xl font-bold tracking-tight text-foreground sm:text-6xl font-headline">
-          Welcome to MedMind
+          Welcome to MedMine
         </h1>
         <p className="mt-6 text-lg leading-8 text-muted-foreground">
           Your AI-powered guide to understanding medication. Search for a medicine to get started.
@@ -94,7 +97,7 @@ export default function Home({
         </Suspense>
       </main>
       <footer className="py-6 text-center text-sm text-muted-foreground">
-        <p>MedMind - AI-driven medicine information. For informational purposes only.</p>
+        <p>MedMine - AI-driven medicine information. For informational purposes only.</p>
       </footer>
     </div>
   );

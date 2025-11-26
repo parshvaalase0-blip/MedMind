@@ -3,7 +3,7 @@ import './globals.css';
 import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
-  title: 'MedMind',
+  title: 'MedMine',
   description: 'AI-powered medicine information and recommendation',
 };
 

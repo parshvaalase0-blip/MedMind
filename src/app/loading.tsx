@@ -1,6 +1,5 @@
 import { Skeleton } from "@/components/ui/skeleton";
-import { Header } from "@/components/medmind/header";
-import { SearchForm } from "@/components/medmind/search-form";
+import { Header } from "@/components/medmine/header";
 
 export default function Loading() {
   return (
