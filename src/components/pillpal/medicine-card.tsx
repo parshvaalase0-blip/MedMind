@@ -1,130 +1,88 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
-import { Dna, Pill, ShieldAlert, TestTube2 } from 'lucide-react';
+import { RetrieveMedicineInformationOutput } from '@/ai/flows/retrieve-medicine-information';
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardHeader } from '@/components/ui/card';
+import { Pill, Info, AlertTriangle, GitCompare } from 'lucide-react';
+import { Separator } from '../ui/separator';
 
 interface MedicineCardProps {
-  name: string;
-  info: string;
+  medicine: RetrieveMedicineInformationOutput;
 }
 
-const getHashIndex = (str: string, max: number) => {
-  let hash = 0;
-  for (let i = 0; i < str.length; i++) {
-    const char = str.charCodeAt(i);
-    hash = (hash << 5) - hash + char;
-    hash = hash & hash;
-  }
-  return Math.abs(hash) % max;
-};
+const SectionHeader = ({ icon, title }: { icon: React.ReactNode, title: string }) => (
+    <div className="flex items-center gap-2 mb-4">
+        {icon}
+        <h3 className="font-semibold text-gray-500 tracking-wider text-sm uppercase">{title}</h3>
+    </div>
+);
 
-const parseInfo = (info: string) => {
-    const sections: { [key: string]: string[] } = {};
-    const keyMap: { [key: string]: string } = {
-        'uses': 'uses',
-        'dosage': 'dosage',
-        'side effects': 'sideEffects',
-        'warnings': 'warnings'
-    };
+export function MedicineCard({ medicine }: MedicineCardProps) {
+    const { name, activeSalt, strength, price, usage, recommendedDosage, sideEffects, type, risk } = medicine;
 
-    const lines = info.split('\n').filter(line => line.trim() !== '');
-    let currentKey = 'description';
-    sections[currentKey] = [];
-
-    const sectionHeadersRegex = new RegExp(`^(${Object.keys(keyMap).join('|')}):?`, 'i');
-
-    for (const line of lines) {
-        const match = line.match(sectionHeadersRegex);
-        if (match) {
-            const header = match[1].toLowerCase();
-            currentKey = keyMap[header];
-            sections[currentKey] = [line.substring(match[0].length).trim()];
-        } else {
-            if (!sections[currentKey]) sections[currentKey] = [];
-            sections[currentKey].push(line.trim());
-        }
-    }
-
-    const joinContent = (key: string) => (sections[key] || []).join(' ') || 'Not available.';
-
-    const hasContent = Object.keys(keyMap).some(k => sections[keyMap[k]] && sections[keyMap[k]].length > 0);
-
-    if (!hasContent && (sections.description || []).join(' ').length > 100) {
-        return {
-            description: info,
-            uses: 'Not available.',
-            dosage: 'Not available.',
-            sideEffects: 'Not available.',
-            warnings: 'Not available.',
-        };
-    }
-    
-    const description = joinContent('description');
-    return {
-        description: description === 'Not available.' ? '' : description,
-        uses: joinContent('uses'),
-        dosage: joinContent('dosage'),
-        sideEffects: joinContent('sideEffects'),
-        warnings: joinContent('warnings'),
-    };
-};
-
-export function MedicineCard({ name, info }: MedicineCardProps) {
-  const imageIndex = getHashIndex(name, PlaceHolderImages.length);
-  const placeholder = PlaceHolderImages[imageIndex];
-  const parsedInfo = parseInfo(info);
+    const riskColor = risk === 'High' ? 'destructive' : risk === 'Moderate' ? 'secondary' : 'default';
 
   return (
-    <Card className="overflow-hidden shadow-lg rounded-xl">
-      <CardHeader className="p-0">
-        <div className="relative w-full h-64">
-          <Image
-            src={placeholder.imageUrl}
-            alt={placeholder.description}
-            data-ai-hint={placeholder.imageHint}
-            fill
-            className="object-cover"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-          <div className="absolute bottom-0 left-0 p-6">
-            <CardTitle className="text-4xl font-headline font-bold text-white capitalize">
-              {name}
-            </CardTitle>
-          </div>
+    <Card className="overflow-hidden shadow-sm rounded-xl bg-white p-4 sm:p-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="md:col-span-2">
+                <CardHeader className="p-0 mb-6">
+                    <div className="flex items-center gap-3 flex-wrap">
+                        <h1 className="text-4xl font-bold font-headline capitalize">{name}</h1>
+                        {risk && <Badge variant={riskColor} className={risk === 'Moderate' ? 'bg-orange-400 text-white' : ''}>{risk}</Badge>}
+                    </div>
+                    <p className="text-muted-foreground text-lg">{activeSalt}</p>
+                </CardHeader>
+
+                <CardContent className="p-0 space-y-8">
+                    <section>
+                        <SectionHeader icon={<Info className="w-4 h-4 text-blue-500" />} title="Composition" />
+                        <div className="bg-gray-50 rounded-lg p-4">
+                           <Button variant="outline" className="bg-white">{activeSalt} {strength}</Button>
+                           <div className="flex justify-between items-center mt-4 text-sm">
+                                <div className="text-gray-500">Active Salt</div>
+                                <div className="font-medium">{activeSalt}</div>
+                           </div>
+                           <Separator className="my-2" />
+                           <div className="flex justify-between items-center text-sm">
+                                <div className="text-gray-500">Strength</div>
+                                <div className="font-medium">{strength}</div>
+                           </div>
+                           <Separator className="my-2" />
+                           <div className="flex justify-between items-center text-sm">
+                                <div className="text-gray-500">Price</div>
+                                <div className="font-medium text-green-600">${price.toFixed(2)}</div>
+                           </div>
+                        </div>
+                    </section>
+
+                    <section>
+                        <SectionHeader icon={<Info className="w-4 h-4 text-blue-500" />} title="Usage" />
+                        <p className="text-muted-foreground">{usage}</p>
+                        <div className="mt-4 bg-teal-50 border border-teal-200 text-teal-800 rounded-lg p-4 text-sm">
+                            <h4 className="font-semibold mb-1">Recommended Dosage</h4>
+                            <p>{recommendedDosage}</p>
+                        </div>
+                    </section>
+
+                    <section>
+                        <SectionHeader icon={<AlertTriangle className="w-4 h-4 text-red-500" />} title="Possible Side Effects" />
+                        <div className="flex flex-wrap gap-2">
+                            {sideEffects.map(effect => (
+                                <Badge key={effect} variant="outline" className="text-red-500 border-red-300 bg-red-50">{effect}</Badge>
+                            ))}
+                        </div>
+                    </section>
+                </CardContent>
+            </div>
+            <div className="space-y-3">
+                <Button variant="outline" className="w-full justify-start gap-2 bg-teal-50 border-teal-200 text-teal-800 hover:bg-teal-100">
+                    <Pill className="w-4 h-4" /> {type}
+                </Button>
+                <Button variant="outline" className="w-full justify-start gap-2">
+                    <GitCompare className="w-4 h-4" /> Compare
+                </Button>
+            </div>
         </div>
-      </CardHeader>
-      <CardContent className="p-6">
-        {parsedInfo.description && <p className="text-muted-foreground mb-6 text-base">{parsedInfo.description}</p>}
-        
-        <Accordion type="multiple" className="w-full space-y-2">
-          <AccordionItem value="item-1" className="border rounded-lg px-4 bg-white/50">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline"><TestTube2 className="mr-3 h-5 w-5 text-primary" />Uses</AccordionTrigger>
-            <AccordionContent className="text-base text-muted-foreground pt-2 pb-4">
-              {parsedInfo.uses}
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="item-2" className="border rounded-lg px-4 bg-white/50">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline"><Pill className="mr-3 h-5 w-5 text-primary" />Dosage</AccordionTrigger>
-            <AccordionContent className="text-base text-muted-foreground pt-2 pb-4">
-              {parsedInfo.dosage}
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="item-3" className="border rounded-lg px-4 bg-white/50">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline"><Dna className="mr-3 h-5 w-5 text-primary" />Side Effects</AccordionTrigger>
-            <AccordionContent className="text-base text-muted-foreground pt-2 pb-4">
-              {parsedInfo.sideEffects}
-            </AccordionContent>
-          </AccordionItem>
-          <AccordionItem value="item-4" className="border rounded-lg px-4 bg-white/50">
-            <AccordionTrigger className="text-lg font-semibold hover:no-underline"><ShieldAlert className="mr-3 h-5 w-5 text-primary" />Warnings</AccordionTrigger>
-            <AccordionContent className="text-base text-muted-foreground pt-2 pb-4">
-              {parsedInfo.warnings}
-            </AccordionContent>
-          </AccordionItem>
-        </Accordion>
-      </CardContent>
     </Card>
   );
 }

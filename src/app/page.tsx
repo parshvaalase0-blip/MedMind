@@ -6,6 +6,8 @@ import { MedicineCard } from '@/components/pillpal/medicine-card';
 import { SimilarMedicineCard } from '@/components/pillpal/similar-medicine-card';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { AlertCircle, Pill } from 'lucide-react';
+import Loading from './loading';
+import { Suspense } from 'react';
 
 async function SearchResults({ query }: { query: string }) {
   let medicineInfo: RetrieveMedicineInformationOutput | null = null;
@@ -13,16 +15,17 @@ async function SearchResults({ query }: { query: string }) {
   let error = null;
 
   try {
-    [medicineInfo, similarMedicines] = await Promise.all([
-      retrieveMedicineInformation({ medicineName: query }),
-      recommendSimilarMedicines({ medicineName: query }),
-    ]);
+    // We only fetch similar medicines if a medicine is found.
+    medicineInfo = await retrieveMedicineInformation({ medicineName: query });
+    if(medicineInfo) {
+      similarMedicines = await recommendSimilarMedicines({ medicineName: query });
+    }
   } catch (e) {
     console.error(e);
     error = 'An error occurred while fetching medicine data. Please try again.';
   }
 
-  if (error || !medicineInfo || !medicineInfo.medicineInfo) {
+  if (error || !medicineInfo) {
     return (
       <Alert variant="destructive" className="max-w-2xl mx-auto">
         <AlertCircle className="h-4 w-4" />
@@ -36,7 +39,7 @@ async function SearchResults({ query }: { query: string }) {
 
   return (
     <div className="space-y-12">
-      <MedicineCard name={query} info={medicineInfo.medicineInfo} />
+      <MedicineCard medicine={medicineInfo} />
       
       {similarMedicines && similarMedicines.similarMedicines.length > 0 && (
         <div>
@@ -76,17 +79,19 @@ export default function Home({
   const query = searchParams?.query;
 
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen bg-gray-50">
       <Header />
       <main className="container mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="max-w-3xl mx-auto mb-8">
           <SearchForm initialQuery={query} />
         </div>
-        {query ? (
-          <SearchResults query={query} />
-        ) : (
-          <Welcome />
-        )}
+        <Suspense fallback={<Loading />}>
+          {query ? (
+            <SearchResults query={query} />
+          ) : (
+            <Welcome />
+          )}
+        </Suspense>
       </main>
       <footer className="py-6 text-center text-sm text-muted-foreground">
         <p>PillPal - AI-driven medicine information. For informational purposes only.</p>
