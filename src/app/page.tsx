@@ -5,10 +5,9 @@ import { SearchForm } from '@/components/medmine/search-form';
 import { MedicineCard } from '@/components/medmine/medicine-card';
 import { SimilarMedicineCard } from '@/components/medmine/similar-medicine-card';
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
-import { AlertCircle } from 'lucide-react';
+import { AlertCircle, Pill } from 'lucide-react';
 import Loading from './loading';
 import { Suspense } from 'react';
-import { Logo } from '@/components/medmine/logo';
 
 async function SearchResults({ query }: { query: string }) {
   let medicineInfo: RetrieveMedicineInformationOutput | null = null;
@@ -60,11 +59,11 @@ function Welcome() {
   return (
     <div className="text-center py-16 sm:py-24">
       <div className="mx-auto max-w-2xl">
-        <div className="flex justify-center mb-6">
-            <Logo className="h-16" />
+        <div className="flex justify-center mb-6 text-primary">
+          <Pill className="h-16 w-16" />
         </div>
         <h1 className="mt-6 text-4xl font-bold tracking-tight text-foreground sm:text-6xl font-headline">
-          Welcome to MedMine
+          Welcome to MedMind
         </h1>
         <p className="mt-6 text-lg leading-8 text-muted-foreground">
           Your AI-powered guide to understanding medication. Search for a medicine to get started.
@@ -97,7 +96,7 @@ export default function Home({
         </Suspense>
       </main>
       <footer className="py-6 text-center text-sm text-muted-foreground">
-        <p>MedMine - AI-driven medicine information. For informational purposes only.</p>
+        <p>MedMind - AI-driven medicine information. For informational purposes only.</p>
       </footer>
     </div>
   );

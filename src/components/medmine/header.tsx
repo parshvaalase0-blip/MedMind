@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Logo } from "./logo";
+import { Pill } from "lucide-react";
 
 export function Header() {
   return (
@@ -7,7 +7,10 @@ export function Header() {
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <Link href="/" className="flex items-center space-x-2">
-            <Logo className="h-8" />
+            <Pill className="h-6 w-6 text-primary" />
+            <span className="font-bold font-headline text-xl text-foreground">
+              MedMind
+            </span>
           </Link>
         </div>
       </div>
